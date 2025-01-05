@@ -69,7 +69,6 @@ body {
     animation: show-animate 2s forwards;
     perspective: 250rem;
 }
-
 @keyframes show-animate {
     0%,
     30% {
@@ -81,6 +80,7 @@ body {
         transform: rotate(0deg);
     }
 }
+
 
 #more_projects {
     margin-top: 40vh;
@@ -258,7 +258,8 @@ body {
 }
 
 .workeduc-box {
-    border-left: var(--border);
+    overflow-y: auto;
+    height: 500px;
 }
 
 .workeduc-box .workeduc-content {
@@ -267,28 +268,6 @@ body {
     margin-bottom: 1.2rem;
 }
 
-.workeduc-box .workeduc-content::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -0.65rem;
-    width: 1.2rem;
-    height: 1.2rem;
-    background: var(--main-color);
-    border-radius: 50%;
-}
-
-.workeduc-content.workeduc-content1::before,
-.workeduc-content.workeduc-content2::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -0.65rem;
-    width: 1.2rem;
-    height: 1.2rem;
-    background: none;
-    border-radius: 50%;
-}
 
 .workeduc-content .year {
     color: var(--main-color);
@@ -304,6 +283,8 @@ body {
     left: 50%;
     transform: translateX(-50%);
 }
+
+
 
 .nextprev-btn {
     position: absolute;
@@ -534,3 +515,26 @@ body {
     top: -1.8rem;
 }
 
+
+/* Aesthetic and minimalistic scrollbar */
+*::-webkit-scrollbar {
+    width: 8px;
+}
+*::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--main-color);
+    border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--text-color);
+}
+
+* {
+    scrollbar-width: thin;  /* Firefox */
+    scrollbar-color: var(--main-color) var(--bg-color);  /* Firefox */
+}
