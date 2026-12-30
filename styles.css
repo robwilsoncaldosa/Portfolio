@@ -252,6 +252,17 @@ body {
     transform: rotateY(180deg) translateZ(1px);
 }
 
+.book-page .page-front,
+.book-page .page-back {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* arrows that only a phone needs */
+.nextprev-btn.peek {
+    display: none;
+}
+
 .title {
     text-align: center;
     margin-bottom: 1rem;
@@ -350,6 +361,14 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
+    overflow-y: auto;
+    max-height: 500px;
+}
+
+.tool-icon {
+    display: block;
+    font-size: 60px;
+    line-height: 1;
 }
 
 .skills-box .skills-content {
@@ -394,7 +413,6 @@ body {
     display: flex;
     width: 100%;
     height: 15rem;
-    background: red;
     border: var(--border);
     border-radius: .5rem;
     overflow: hidden;
@@ -537,4 +555,155 @@ body {
 * {
     scrollbar-width: thin;  /* Firefox */
     scrollbar-color: var(--main-color) var(--bg-color);  /* Firefox */
+}
+
+
+/* tablet: the whole open book, a little smaller */
+@media (min-width: 760px) and (max-width: 1080px) {
+    .wrapper {
+        flex-shrink: 0;
+        zoom: .71;
+    }
+}
+@media (min-width: 820px) and (max-width: 1080px) {
+    .wrapper {
+        zoom: .76;
+    }
+}
+@media (min-width: 1000px) and (max-width: 1080px) {
+    .wrapper {
+        zoom: .93;
+    }
+}
+
+/* phone: the same book, one side of it at a time */
+@media (max-width: 759px) {
+    html,
+    body {
+        overflow-x: hidden;
+    }
+    .wrapper {
+        --page: min(100vw - 1.5rem, 33rem);
+        flex-shrink: 0;
+        width: calc(var(--page) * 2);
+        height: min(45rem, 100vh - 1.5rem);
+        height: min(45rem, 100svh - 1.5rem);
+        padding: 1rem;
+        translate: -25% 0;
+        transition: translate 1s cubic-bezier(.645, .045, .355, 1);
+    }
+    .wrapper[data-side="left"] {
+        translate: 25% 0;
+    }
+    .nextprev-btn.peek {
+        display: inline-flex;
+    }
+    .nextprev-btn {
+        width: 2.75rem;
+        height: 2.75rem;
+        bottom: .4rem;
+        right: .8rem;
+    }
+    .nextprev-btn.back {
+        left: .8rem;
+    }
+    .book .book-page {
+        padding: 1.25rem;
+    }
+    .book-page .page-front,
+    .book-page .page-back {
+        padding: 1.25rem 1.25rem 3.5rem;
+        display: flex;
+        flex-direction: column;
+    }
+    .workeduc-box,
+    .services-box,
+    .skills-box,
+    .contact-box,
+    .portfolio-box {
+        flex: 1;
+        min-height: 0;
+        height: auto !important;
+        max-height: none;
+        overflow-y: auto;
+    }
+    .skills-box,
+    .services-box {
+        align-content: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.7rem;
+    }
+    .profile-page {
+        padding-bottom: 2rem;
+    }
+    .profile-page img {
+        max-width: 160px;
+    }
+    .profile-page h1 {
+        font-size: 1.65rem;
+        text-align: center;
+    }
+    .profile-page h3 {
+        font-size: 1.2rem;
+    }
+    .profile-page p {
+        text-align: left;
+        font-size: .95rem;
+    }
+    .profile-page .btn-box {
+        display: flex;
+        gap: .8rem;
+    }
+    .btn-box .btn {
+        width: 8.2rem;
+        margin: 0;
+    }
+    .services-box {
+        gap: .8rem;
+    }
+    .services-box .services-content {
+        flex-basis: 7.5rem;
+        font-size: .85rem;
+    }
+    .services-content .btn {
+        width: 7rem;
+        height: 2.75rem;
+        margin: 0;
+    }
+    .skills-content .content span {
+        width: calc((100% - 1.6rem) / 3);
+        font-size: .75rem;
+    }
+    .skills-content .content span i {
+        font-size: 2.4rem;
+    }
+    .portfolio-box .img-box {
+        height: 11rem;
+    }
+    .portfolio-box .info-box .info-title {
+        gap: .8rem;
+    }
+    .portfolio-box .info-box .info-title h3 {
+        font-size: 1.1rem;
+    }
+    .portfolio-box .info-box .info-title a {
+        white-space: nowrap;
+        font-size: .9rem;
+    }
+    .contact-box textarea {
+        height: 11rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wrapper,
+    .cover.cover-right,
+    .book-page.page-right {
+        animation: none;
+        transition-duration: .01s;
+    }
 }
